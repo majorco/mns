@@ -25,9 +25,10 @@ public abstract class AbsStockHandler extends AbstractHandler implements UISetti
 
     protected final List<Stock> stocks = new ArrayList<>();
 
-    protected final int[] stockTabWidths = {0, 0, 0, 0, 0};
+    protected final int[] stockTabWidths = {0, 0, 0, 0, 0, 0, 0};
     protected final String[] stockColumnNames = {StringResUtils.STOCK_NAME, StringResUtils.SYMBOL,
-            StringResUtils.STOCK_LATEST_PRICE, StringResUtils.RISE_AND_FALL, StringResUtils.RISE_AND_FALL_RATIO};
+            StringResUtils.STOCK_LATEST_PRICE, StringResUtils.RISE_AND_FALL, StringResUtils.RISE_AND_FALL_RATIO,
+            StringResUtils.EXTENDED_HOURS_PRICE, StringResUtils.EXTENDED_HOURS_CHANGE};
 
     private OnSymbolSelectedListener listener;
 
@@ -91,8 +92,8 @@ public abstract class AbsStockHandler extends AbstractHandler implements UISetti
             }
             if (i < stocks.size()) {//ArrayIndexOutOfBoundsException from issues: https://github.com/bytebeats/mns/issues/76
                 data[i] = new Object[]{name, stock.getSymbol(), stock.getLatestPrice(), stock.getChange(),
-                        stock.getChangeRatioString()};
-                columnTextColors.put(i, stock.getChange());
+                        stock.getChangeRatioString(), stock.getExtendedHoursPriceString(), stock.getExtendedHoursChangeString()};
+                columnTextColors.put(i, stock.getExtendedHoursChangeValue() != 0.0 ? stock.getExtendedHoursChangeValue() : stock.getChange());
             } else {
                 break;
             }

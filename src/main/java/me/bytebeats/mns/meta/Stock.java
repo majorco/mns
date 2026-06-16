@@ -13,6 +13,11 @@ public class Stock {
     private double volume = 0.0;//成交量
     private double turnover = 0.0;//成交额
     private double marketValue = 0.0;//成交额
+    private String extendedHoursLabel = "";//盘前/盘后
+    private String extendedHoursPrice = "";//盘前/盘后价格
+    private String extendedHoursChange = "";//盘前/盘后涨跌
+    private String extendedHoursChangeRatio = "";//盘前/盘后涨跌幅
+    private String extendedHoursTime = "";//盘前/盘后时间
 
     public Stock() {
 
@@ -102,6 +107,42 @@ public class Stock {
         this.marketValue = marketValue;
     }
 
+    public String getExtendedHoursPriceString() {
+        if (extendedHoursPrice == null || extendedHoursPrice.isEmpty()) {
+            return "";
+        }
+        if (extendedHoursLabel == null || extendedHoursLabel.isEmpty()) {
+            return extendedHoursPrice;
+        }
+        return extendedHoursPrice + "(" + extendedHoursLabel + ")";
+    }
+
+    public String getExtendedHoursChangeString() {
+        if (extendedHoursChange == null || extendedHoursChange.isEmpty()) {
+            return "";
+        }
+        String ratio = extendedHoursChangeRatio == null || extendedHoursChangeRatio.isEmpty()
+                ? ""
+                : "/" + extendedHoursChangeRatio + "%";
+        return extendedHoursChange + ratio;
+    }
+
+    public double getExtendedHoursChangeValue() {
+        try {
+            return Double.parseDouble(extendedHoursChange);
+        } catch (Exception ignore) {
+            return 0.0;
+        }
+    }
+
+    public void setExtendedHours(String label, String price, String change, String changeRatio, String time) {
+        this.extendedHoursLabel = label;
+        this.extendedHoursPrice = price;
+        this.extendedHoursChange = change;
+        this.extendedHoursChangeRatio = changeRatio;
+        this.extendedHoursTime = time;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -126,6 +167,11 @@ public class Stock {
                 ", volume=" + volume +
                 ", turnover=" + turnover +
                 ", marketValue=" + marketValue +
+                ", extendedHoursLabel='" + extendedHoursLabel + '\'' +
+                ", extendedHoursPrice='" + extendedHoursPrice + '\'' +
+                ", extendedHoursChange='" + extendedHoursChange + '\'' +
+                ", extendedHoursChangeRatio='" + extendedHoursChangeRatio + '\'' +
+                ", extendedHoursTime='" + extendedHoursTime + '\'' +
                 '}';
     }
 }

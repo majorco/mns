@@ -63,6 +63,11 @@ public class HttpClientPool {
         return get(url, null);
     }
 
+    public byte[] getBytes(String url) throws Exception {
+        HttpGet httpGet = new HttpGet(url);
+        return getResponseBytes(url, httpGet);
+    }
+
     public String get(String url, Map<String, String> headers) throws Exception {
         HttpGet httpGet = new HttpGet(url);
         if (headers != null && !headers.isEmpty()) {
@@ -95,6 +100,21 @@ public class HttpClientPool {
         try {
             response = this.getHttpClient().execute(request);
             return EntityUtils.toString(response.getEntity(), "UTF-8");
+        } catch (Exception e) {
+            throw new Exception("got an error from HTTP for url : " + URLDecoder.decode(url, "UTF-8"), e);
+        } finally {
+            if (response != null) {
+                EntityUtils.consumeQuietly(response.getEntity());
+            }
+            request.releaseConnection();
+        }
+    }
+
+    private byte[] getResponseBytes(String url, HttpRequestBase request) throws Exception {
+        HttpResponse response = null;
+        try {
+            response = this.getHttpClient().execute(request);
+            return EntityUtils.toByteArray(response.getEntity());
         } catch (Exception e) {
             throw new Exception("got an error from HTTP for url : " + URLDecoder.decode(url, "UTF-8"), e);
         } finally {

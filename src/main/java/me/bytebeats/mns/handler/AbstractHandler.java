@@ -34,7 +34,7 @@ public abstract class AbstractHandler implements UISettingProvider {
     protected final JTable jTable;
     private final JLabel jLabel;
 
-    private final int[] numColumnIdx = {2, 3, 4};//哪些列需要修改字体颜色, 当UI设置发生改变的时候.
+    private final int[] numColumnIdx = {2, 3, 4, 5, 6};//哪些列需要修改字体颜色, 当UI设置发生改变的时候.
     protected final Map<Integer, Double> columnTextColors = new HashMap<>();
 
     protected long frequency = 0L;
@@ -85,6 +85,9 @@ public abstract class AbstractHandler implements UISettingProvider {
 
     protected void updateRowTextColors() {
         for (int idx : numColumnIdx) {
+            if (idx >= jTable.getColumnCount()) {
+                continue;
+            }
             jTable.getColumn(jTable.getColumnName(idx)).setCellRenderer(new DefaultTableCellRenderer() {
                 @Override
                 public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {

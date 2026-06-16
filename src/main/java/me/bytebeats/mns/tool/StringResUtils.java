@@ -12,6 +12,8 @@ public class StringResUtils {
     public static final String STOCK_LATEST_PRICE = "最新价";
     public static final String RISE_AND_FALL = "涨跌";
     public static final String RISE_AND_FALL_RATIO = "涨跌幅";
+    public static final String EXTENDED_HOURS_PRICE = "盘前/盘后价";
+    public static final String EXTENDED_HOURS_CHANGE = "盘前/盘后涨跌";
     public static final String TIMESTAMP_FORMATTER = "yyyy-MM-dd HH:mm:ss";
     public static final String REFRESH_TIMESTAMP = "Updated at: %s";
 
